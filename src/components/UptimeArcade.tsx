@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   Activity,
   Bug,
@@ -20,7 +20,13 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
-import { canPlaceFirewall, GameEngine, type BugKind, type GameSnapshot } from "@/game/engine";
+import {
+  canPlaceFirewall,
+  GameEngine,
+  getWaveQueue,
+  type BugKind,
+  type GameSnapshot,
+} from "@/game/engine";
 import { drawArena, readPalette, type ArenaPointer, type GamePalette } from "@/game/renderer";
 
 const threatDetails: { kind: BugKind; label: string; behavior: string }[] = [
@@ -94,10 +100,20 @@ export function UptimeArcade() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const arenaRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef<ArenaPointer>({ x: 0, y: 0, visible: false });
+  const firingRef = useRef(false);
+  const firewallDragStart = useRef<{ x: number; y: number } | null>(null);
   const paletteRef = useRef<GamePalette | null>(null);
   const [snapshot, setSnapshot] = useState<GameSnapshot>(() => engine.getSnapshot());
   const [showHelp, setShowHelp] = useState(false);
-  const [drag, setDrag] = useState<{ x: number; y: number; valid: boolean } | null>(null);
+  const [firewallArmed, setFirewallArmed] = useState(false);
+  const [drag, setDrag] = useState<{
+    x: number;
+    y: number;
+    valid: boolean;
+    inside: boolean;
+    arenaX: number;
+    arenaY: number;
+  } | null>(null);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
@@ -121,6 +137,9 @@ export function UptimeArcade() {
       const delta = Math.min((now - previous) / 1000, 0.1);
       previous = now;
       engine.update(delta);
+      if (firingRef.current && pointerRef.current.visible) {
+        engine.fire(pointerRef.current.x, pointerRef.current.y);
+      }
       snapshotTimer += delta;
       if (snapshotTimer > 0.08) {
         setSnapshot(engine.getSnapshot());
@@ -132,9 +151,16 @@ export function UptimeArcade() {
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
+    const stopFiring = () => {
+      firingRef.current = false;
+    };
+    window.addEventListener("pointerup", stopFiring);
+    window.addEventListener("blur", stopFiring);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
+      window.removeEventListener("pointerup", stopFiring);
+      window.removeEventListener("blur", stopFiring);
     };
   }, [engine]);
 
@@ -150,7 +176,10 @@ export function UptimeArcade() {
         setShowHelp(false);
         setSnapshot(engine.getSnapshot());
       }
-      if (event.code === "Escape" && showHelp) setShowHelp(false);
+      if (event.code === "Escape") {
+        setShowHelp(false);
+        setFirewallArmed(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -165,6 +194,9 @@ export function UptimeArcade() {
   const syncSnapshot = () => setSnapshot(engine.getSnapshot());
   const startGame = () => {
     engine.start();
+    firingRef.current = false;
+    setFirewallArmed(false);
+    setDrag(null);
     setShowHelp(false);
     syncSnapshot();
   };
@@ -174,6 +206,8 @@ export function UptimeArcade() {
   };
   const openHelp = () => {
     if (engine.phase === "playing") engine.togglePause();
+    firingRef.current = false;
+    setFirewallArmed(false);
     setShowHelp(true);
     syncSnapshot();
   };
@@ -188,6 +222,20 @@ export function UptimeArcade() {
     if (event.button !== 0) return;
     const point = arenaPoint(event.clientX, event.clientY);
     if (!point) return;
+    pointerRef.current = { x: point.x, y: point.y, visible: true };
+
+    if (firewallArmed) {
+      if (engine.placeFirewall(point.x, point.y)) {
+        setNotice("Firewall deployed");
+        setFirewallArmed(false);
+      } else {
+        setNotice("Choose a clear zone away from the core");
+      }
+      syncSnapshot();
+      return;
+    }
+
+    firingRef.current = true;
     engine.fire(point.x, point.y);
     syncSnapshot();
   };
@@ -215,17 +263,32 @@ export function UptimeArcade() {
   const handleFirewallMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (!drag) return;
     const drop = getDrop(event.clientX, event.clientY);
-    setDrag({ x: event.clientX, y: event.clientY, valid: drop?.valid ?? false });
+    setDrag({
+      x: event.clientX,
+      y: event.clientY,
+      valid: drop?.valid ?? false,
+      inside: drop?.inside ?? false,
+      arenaX: drop?.x ?? 0,
+      arenaY: drop?.y ?? 0,
+    });
   };
 
   const handleFirewallDrop = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (!drag) return;
+    const start = firewallDragStart.current;
+    const moved = start ? Math.hypot(event.clientX - start.x, event.clientY - start.y) : 0;
     const drop = getDrop(event.clientX, event.clientY);
-    if (drop?.valid && engine.placeFirewall(drop.x, drop.y)) {
+
+    if (moved < 8) {
+      setFirewallArmed(true);
+      setNotice("Tap a clear arena zone to place the firewall");
+    } else if (drop?.valid && engine.placeFirewall(drop.x, drop.y)) {
       setNotice("Firewall deployed");
+      setFirewallArmed(false);
     } else {
       setNotice("Drop inside the arena, away from the core");
     }
+    firewallDragStart.current = null;
     setDrag(null);
     syncSnapshot();
   };
@@ -233,9 +296,15 @@ export function UptimeArcade() {
   const accuracy = snapshot.shots ? Math.round((snapshot.hits / snapshot.shots) * 100) : 0;
   const critical = snapshot.uptime < 35;
   const overlay = showHelp || snapshot.phase !== "playing";
+  const waveTotal = getWaveQueue(snapshot.wave).length;
+  const waveProgress = Math.max(
+    0,
+    Math.min(100, ((waveTotal - snapshot.threatsRemaining) / waveTotal) * 100),
+  );
 
   return (
-    <div className="game-shell">
+    <MotionConfig reducedMotion="user">
+      <div className="game-shell">
       <header className="game-header">
         <div className="brand-lockup">
           <div className="brand-mark">
@@ -317,11 +386,21 @@ export function UptimeArcade() {
                 <div className="arena-title">
                   <Crosshair size={14} /> LIVE TRAFFIC MAP
                 </div>
+                <div className="wave-progress" aria-label={`${Math.round(waveProgress)}% of wave cleared`}>
+                  <span>WAVE {String(snapshot.wave).padStart(2, "0")}</span>
+                  <div className="wave-progress-track">
+                    <motion.div animate={{ width: `${waveProgress}%` }} />
+                  </div>
+                  <strong>{snapshot.threatsRemaining} LEFT</strong>
+                </div>
                 <div className="arena-coordinates">
                   REGION: PROD-01 <span>·</span> TLS: ACTIVE
                 </div>
               </div>
-              <div ref={arenaRef} className="game-arena">
+              <div
+                ref={arenaRef}
+                className={`game-arena ${critical ? "is-critical" : ""} ${firewallArmed ? "is-placing" : ""}`}
+              >
                 <canvas
                   ref={canvasRef}
                   className="game-canvas"
@@ -331,10 +410,23 @@ export function UptimeArcade() {
                     const point = arenaPoint(event.clientX, event.clientY);
                     if (point) pointerRef.current = { x: point.x, y: point.y, visible: true };
                   }}
+                  onPointerUp={() => {
+                    firingRef.current = false;
+                  }}
                   onPointerLeave={() => {
                     pointerRef.current.visible = false;
+                    firingRef.current = false;
                   }}
                 />
+
+                {drag?.inside && (
+                  <div
+                    className={`placement-preview ${drag.valid ? "is-valid" : "is-invalid"}`}
+                    style={{ left: drag.arenaX, top: drag.arenaY }}
+                  >
+                    <Shield size={20} />
+                  </div>
+                )}
 
                 <div className="arena-corner corner-tl" />
                 <div className="arena-corner corner-tr" />
@@ -342,6 +434,22 @@ export function UptimeArcade() {
                 <div className="arena-corner corner-br" />
                 <div className="edge-label edge-top">INGRESS / PUBLIC</div>
                 <div className="edge-label edge-bottom">INTERNAL NETWORK / SECURE</div>
+
+                <AnimatePresence>
+                  {firewallArmed && (
+                    <motion.div
+                      className="placement-banner"
+                      initial={{ opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                    >
+                      <Shield size={14} /> TAP A CLEAR ZONE TO DEPLOY
+                      <button onClick={() => setFirewallArmed(false)} aria-label="Cancel firewall placement">
+                        <X size={13} />
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
 
                 <AnimatePresence>
                   {snapshot.multiplier > 1 && snapshot.phase === "playing" && (
@@ -517,6 +625,22 @@ export function UptimeArcade() {
                 </AnimatePresence>
 
                 <AnimatePresence>
+                  {snapshot.phase === "playing" &&
+                    snapshot.shots < 3 &&
+                    snapshot.intermission === 0 &&
+                    !firewallArmed && (
+                      <motion.div
+                        className="aim-hint"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                      >
+                        <MousePointer2 size={13} /> AIM AHEAD OF MOVING BUGS · HOLD TO AUTO-FIRE
+                      </motion.div>
+                    )}
+                </AnimatePresence>
+
+                <AnimatePresence>
                   {notice && (
                     <motion.div
                       className="game-notice"
@@ -635,7 +759,8 @@ export function UptimeArcade() {
         </footer>
       </main>
 
-      <AnimatePresence>{drag && <DropPreview {...drag} />}</AnimatePresence>
-    </div>
+        <AnimatePresence>{drag && <DropPreview {...drag} />}</AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }
