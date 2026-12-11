@@ -1,33 +1,8 @@
-/*
- * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
- */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
-
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -35,8 +10,8 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -73,75 +48,59 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
-
-.dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --radius: 0.625rem;
+  --background: oklch(0.145 0.018 245);
+  --foreground: oklch(0.94 0.015 180);
+  --card: oklch(0.175 0.022 245);
+  --card-foreground: oklch(0.94 0.015 180);
+  --popover: oklch(0.185 0.024 245);
+  --popover-foreground: oklch(0.94 0.015 180);
+  --primary: oklch(0.82 0.16 180);
+  --primary-foreground: oklch(0.15 0.02 245);
+  --secondary: oklch(0.22 0.025 245);
+  --secondary-foreground: oklch(0.9 0.02 180);
+  --muted: oklch(0.205 0.02 245);
+  --muted-foreground: oklch(0.61 0.025 230);
+  --accent: oklch(0.86 0.18 125);
+  --accent-foreground: oklch(0.15 0.02 245);
+  --destructive: oklch(0.67 0.22 25);
+  --destructive-foreground: oklch(0.97 0.01 25);
+  --border: oklch(0.29 0.027 240);
+  --input: oklch(0.32 0.03 240);
+  --ring: oklch(0.82 0.16 180);
+  --chart-1: oklch(0.82 0.16 180);
+  --chart-2: oklch(0.86 0.18 125);
+  --chart-3: oklch(0.67 0.22 25);
+  --chart-4: oklch(0.86 0.18 95);
+  --chart-5: oklch(0.75 0.15 220);
+  --sidebar: oklch(0.17 0.022 245);
+  --sidebar-foreground: oklch(0.94 0.015 180);
+  --sidebar-primary: oklch(0.82 0.16 180);
+  --sidebar-primary-foreground: oklch(0.15 0.02 245);
+  --sidebar-accent: oklch(0.23 0.025 245);
+  --sidebar-accent-foreground: oklch(0.94 0.015 180);
+  --sidebar-border: oklch(0.29 0.027 240);
+  --sidebar-ring: oklch(0.82 0.16 180);
+
+  --signal-core: oklch(0.86 0.2 135);
+  --signal-patch: oklch(0.82 0.16 180);
+  --signal-firewall: oklch(0.82 0.16 180);
+  --threat-404: oklch(0.72 0.21 15);
+  --threat-ssl: oklch(0.86 0.18 95);
+  --threat-502: oklch(0.72 0.2 330);
+  --threat-memory: oklch(0.75 0.15 220);
+  --arena-grid: oklch(0.35 0.04 240);
+  --arena-line: oklch(0.5 0.07 200);
+  --arena-panel: oklch(0.16 0.02 245);
+  --shadow-core: 0 0 32px color-mix(in oklab, var(--signal-core) 16%, transparent);
+  --gradient-arena:
+    radial-gradient(
+      circle at 50% 48%,
+      color-mix(in oklab, var(--signal-patch) 5%, transparent),
+      transparent 42%
+    ),
+    var(--arena-panel);
 }
 
 @layer base {
@@ -149,8 +108,993 @@
     border-color: var(--color-border);
   }
 
+  html {
+    background: var(--background);
+  }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 28%, transparent);
+  }
+}
+
+@layer components {
+  .game-shell {
+    min-height: 100vh;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--arena-grid) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--arena-grid) 5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 40px 40px;
+  }
+
+  .game-header {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in oklab, var(--background) 94%, transparent);
+  }
+
+  .brand-lockup,
+  .header-actions,
+  .brand-name,
+  .system-status,
+  .metric-topline,
+  .arena-title,
+  .tool-active,
+  .firewall-tool,
+  .eyebrow,
+  .rail-heading,
+  .game-footer span {
+    display: flex;
+    align-items: center;
+  }
+
+  .brand-lockup {
+    gap: 12px;
+  }
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    color: var(--primary-foreground);
+    background: var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 0 24px color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+  .brand-name {
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+  }
+  .brand-name span {
+    color: var(--primary);
+  }
+  .brand-subtitle {
+    margin-top: 3px;
+    color: var(--muted-foreground);
+    font: 9px var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .system-status {
+    gap: 8px;
+    margin-right: 12px;
+    color: var(--signal-core);
+    font: 10px var(--font-mono);
+    letter-spacing: 0.09em;
+  }
+  .status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background: var(--signal-core);
+    box-shadow: 0 0 10px var(--signal-core);
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+  .status-critical {
+    color: var(--destructive);
+  }
+  .status-critical .status-dot {
+    background: var(--destructive);
+    box-shadow: 0 0 10px var(--destructive);
+  }
+  .icon-button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--muted-foreground);
+    background: var(--card);
+    cursor: pointer;
+    transition:
+      color 160ms,
+      border-color 160ms,
+      background 160ms;
+  }
+  .icon-button:hover:not(:disabled) {
+    color: var(--primary);
+    border-color: color-mix(in oklab, var(--primary) 50%, var(--border));
+    background: var(--secondary);
+  }
+  .icon-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .game-main {
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    padding: 24px 32px 14px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .metric-card {
+    position: relative;
+    min-width: 0;
+    padding: 14px 17px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: color-mix(in oklab, var(--card) 82%, transparent);
+  }
+  .metric-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 17px;
+    width: 28px;
+    height: 1px;
+    background: var(--primary);
+  }
+  .metric-core::after {
+    background: var(--signal-core);
+  }
+  .metric-danger::after {
+    background: var(--destructive);
+  }
+  .metric-topline {
+    gap: 7px;
+    color: var(--muted-foreground);
+    font: 10px var(--font-mono);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+  .metric-icon {
+    color: var(--primary);
+  }
+  .metric-core .metric-icon,
+  .metric-core .metric-value {
+    color: var(--signal-core);
+  }
+  .metric-danger .metric-icon,
+  .metric-danger .metric-value {
+    color: var(--destructive);
+  }
+  .metric-detail {
+    margin-left: auto;
+    font-size: 8px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+  .metric-value {
+    margin-top: 5px;
+    font: 600 27px var(--font-mono);
+    letter-spacing: -0.055em;
+  }
+  .uptime-track {
+    height: 2px;
+    margin-top: 10px;
+    background: var(--muted);
+    overflow: hidden;
+  }
+  .uptime-fill {
+    height: 100%;
+    background: var(--signal-core);
+    box-shadow: 0 0 8px var(--signal-core);
+  }
+  .metric-danger .uptime-fill {
+    background: var(--destructive);
+    box-shadow: 0 0 8px var(--destructive);
+  }
+
+  .game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 224px;
+    gap: 14px;
+  }
+  .arena-column {
+    min-width: 0;
+  }
+  .arena-frame {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow: 0 18px 70px color-mix(in oklab, var(--background) 80%, transparent);
+  }
+  .arena-topbar {
+    height: 39px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--card);
+  }
+  .arena-title {
+    gap: 7px;
+    color: var(--foreground);
+    font: 9px var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+  .arena-title svg {
+    color: var(--primary);
+  }
+  .arena-coordinates {
+    color: var(--muted-foreground);
+    font: 8px var(--font-mono);
+    letter-spacing: 0.06em;
+  }
+  .arena-coordinates span {
+    margin: 0 7px;
+    color: var(--signal-core);
+  }
+
+  .game-arena {
+    position: relative;
+    height: clamp(390px, 51vh, 610px);
+    overflow: hidden;
+    background: var(--gradient-arena);
+    cursor: crosshair;
+    isolation: isolate;
+  }
+  .game-arena::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--arena-grid) 18%, transparent) 1px, transparent 1px),
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--arena-grid) 18%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 32px 32px;
+    mask-image: radial-gradient(circle at center, var(--foreground), transparent 85%);
+  }
+  .game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+  .arena-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+    border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+  .corner-tl {
+    top: 12px;
+    left: 12px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  .corner-tr {
+    top: 12px;
+    right: 12px;
+    border-top: 1px solid;
+    border-right: 1px solid;
+  }
+  .corner-bl {
+    bottom: 12px;
+    left: 12px;
+    border-bottom: 1px solid;
+    border-left: 1px solid;
+  }
+  .corner-br {
+    bottom: 12px;
+    right: 12px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+  .edge-label {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    font: 7px var(--font-mono);
+    letter-spacing: 0.18em;
+    pointer-events: none;
+  }
+  .edge-top {
+    top: 15px;
+  }
+  .edge-bottom {
+    bottom: 15px;
+  }
+  .combo-badge {
+    position: absolute;
+    top: 19px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--border));
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--arena-panel) 88%, transparent);
+    color: var(--accent);
+    font: 9px var(--font-mono);
+    box-shadow: var(--shadow-core);
+  }
+  .wave-clear {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 9px 14px;
+    border: 1px solid color-mix(in oklab, var(--signal-core) 35%, var(--border));
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--arena-panel) 92%, transparent);
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .wave-clear span {
+    color: var(--signal-core);
+    font-size: 9px;
+  }
+  .wave-clear strong {
+    color: var(--foreground);
+    font-size: 9px;
+  }
+  .wave-clear small {
+    color: var(--muted-foreground);
+    font-size: 8px;
+  }
+
+  .game-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    cursor: default;
+    background: color-mix(in oklab, var(--background) 76%, transparent);
+    backdrop-filter: blur(5px);
+  }
+  .overlay-panel {
+    position: relative;
+    width: min(480px, 100%);
+    text-align: center;
+  }
+  .eyebrow {
+    justify-content: center;
+    gap: 7px;
+    color: var(--primary);
+    font: 9px var(--font-mono);
+    letter-spacing: 0.15em;
+  }
+  .start-panel h1 {
+    margin: 13px 0 12px;
+    font-size: clamp(35px, 4.2vw, 54px);
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+    font-weight: 600;
+  }
+  .start-panel h1 em {
+    color: var(--signal-core);
+    font-style: normal;
+    text-shadow: 0 0 30px color-mix(in oklab, var(--signal-core) 30%, transparent);
+  }
+  .start-panel > p,
+  .compact-panel > p,
+  .help-panel > p {
+    color: var(--muted-foreground);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .start-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 20px 0;
+    color: var(--foreground);
+    font: 9px var(--font-mono);
+  }
+  .start-controls span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .start-controls svg {
+    color: var(--primary);
+  }
+  .primary-game-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 160px;
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 24px color-mix(in oklab, var(--primary) 18%, transparent);
+    transition:
+      transform 160ms,
+      box-shadow 160ms,
+      background 160ms;
+  }
+  .primary-game-button:hover {
+    transform: translateY(-2px);
+    background: var(--signal-core);
+    box-shadow: 0 0 30px color-mix(in oklab, var(--signal-core) 25%, transparent);
+  }
+  .key-hint {
+    display: block;
+    margin-top: 15px;
+    color: var(--muted-foreground);
+    font: 7px var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+  .compact-panel h2,
+  .help-panel h2 {
+    margin: 12px 0 6px;
+    font-size: 29px;
+    letter-spacing: -0.04em;
+  }
+  .compact-panel .primary-game-button {
+    margin-top: 15px;
+  }
+  .pause-symbol {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 17px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--primary);
+    background: var(--card);
+  }
+  .danger-text {
+    color: var(--destructive);
+  }
+  .final-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin: 22px 0 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--border);
+  }
+  .final-stats > div {
+    padding: 13px 8px;
+    background: var(--card);
+  }
+  .final-stats span {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted-foreground);
+    font: 7px var(--font-mono);
+  }
+  .final-stats strong {
+    font: 600 20px var(--font-mono);
+  }
+  .help-panel {
+    width: min(500px, 100%);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--card);
+    text-align: left;
+  }
+  .help-panel .eyebrow {
+    justify-content: flex-start;
+  }
+  .panel-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--secondary);
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .help-steps {
+    display: grid;
+    gap: 9px;
+    margin: 19px 0;
+  }
+  .help-steps > div {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--secondary);
+  }
+  .help-steps svg {
+    flex: 0 0 auto;
+    color: var(--primary);
+  }
+  .help-steps span {
+    display: grid;
+    gap: 3px;
+  }
+  .help-steps strong {
+    font-size: 11px;
+  }
+  .help-steps small {
+    color: var(--muted-foreground);
+    font-size: 10px;
+  }
+  .help-panel .primary-game-button {
+    width: 100%;
+  }
+  .game-notice {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    z-index: 20;
+    transform: translateX(-50%);
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--popover);
+    color: var(--foreground);
+    font: 9px var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .arena-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 69px;
+    border-top: 1px solid var(--border);
+  }
+  .tool-active,
+  .firewall-tool {
+    position: relative;
+    gap: 11px;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .tool-active {
+    border-right: 1px solid var(--border);
+  }
+  .tool-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid color-mix(in oklab, var(--primary) 35%, var(--border));
+    border-radius: 6px;
+    color: var(--primary);
+    background: color-mix(in oklab, var(--primary) 7%, var(--card));
+  }
+  .tool-active strong,
+  .firewall-tool strong {
+    display: block;
+    color: var(--foreground);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tool-active span:not(.active-tag),
+  .firewall-tool span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted-foreground);
+    font: 8px var(--font-mono);
+  }
+  .active-tag {
+    margin-left: auto;
+    padding: 3px 5px;
+    border-radius: 3px;
+    color: var(--signal-core);
+    background: color-mix(in oklab, var(--signal-core) 9%, transparent);
+    font: 7px var(--font-mono);
+  }
+  .firewall-tool {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    cursor: grab;
+    touch-action: none;
+    transition: background 160ms;
+  }
+  .firewall-tool:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--primary) 5%, transparent);
+  }
+  .firewall-tool:active {
+    cursor: grabbing;
+  }
+  .firewall-tool:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+  .charge-pips {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .charge-pips i {
+    width: 5px;
+    height: 18px;
+    border-radius: 1px;
+    background: var(--muted);
+  }
+  .charge-pips i.charged {
+    background: var(--primary);
+    box-shadow: 0 0 7px color-mix(in oklab, var(--primary) 45%, transparent);
+  }
+  .drag-ghost {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 136px;
+    height: 60px;
+    pointer-events: none;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    background: color-mix(in oklab, var(--popover) 94%, transparent);
+    color: var(--primary);
+    font: 8px var(--font-mono);
+    box-shadow: 0 0 25px color-mix(in oklab, var(--primary) 20%, transparent);
+  }
+  .drag-ghost.is-invalid {
+    border-color: var(--destructive);
+    color: var(--destructive);
+  }
+
+  .telemetry-rail {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--card) 82%, transparent);
+  }
+  .rail-heading {
+    gap: 7px;
+    color: var(--muted-foreground);
+    font: 8px var(--font-mono);
+    letter-spacing: 0.1em;
+  }
+  .rail-heading svg {
+    color: var(--primary);
+  }
+  .rail-heading > span {
+    margin-left: auto;
+    color: var(--foreground);
+  }
+  .threat-list {
+    display: grid;
+    gap: 7px;
+    margin-top: 13px;
+  }
+  .threat-item {
+    --threat-color: var(--threat-404);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--threat-color);
+    border-radius: 5px;
+    background: var(--secondary);
+  }
+  .threat-1 {
+    --threat-color: var(--threat-ssl);
+  }
+  .threat-2 {
+    --threat-color: var(--threat-502);
+  }
+  .threat-3 {
+    --threat-color: var(--threat-memory);
+  }
+  .threat-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--threat-color);
+    font: 600 10px var(--font-mono);
+  }
+  .threat-name i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--threat-color);
+    box-shadow: 0 0 7px var(--threat-color);
+  }
+  .threat-item strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 500;
+  }
+  .threat-item > span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted-foreground);
+    font-size: 8px;
+  }
+  .rail-separator {
+    height: 1px;
+    margin: 16px 0;
+    background: var(--border);
+  }
+  .session-stats {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .session-stats > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted-foreground);
+    font-size: 9px;
+  }
+  .session-stats strong {
+    color: var(--foreground);
+    font: 500 11px var(--font-mono);
+  }
+  .rail-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 18px;
+    padding: 11px;
+    border: 1px solid color-mix(in oklab, var(--accent) 20%, var(--border));
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--accent) 4%, transparent);
+  }
+  .rail-tip svg {
+    flex: 0 0 auto;
+    color: var(--accent);
+  }
+  .rail-tip p {
+    margin: 0;
+    color: var(--muted-foreground);
+    font-size: 8px;
+    line-height: 1.55;
+  }
+  .rail-tip strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--foreground);
+    font-size: 9px;
+  }
+  .game-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 2px 0;
+    color: var(--muted-foreground);
+    font: 7px var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+  .game-footer span {
+    gap: 6px;
+  }
+  .game-footer i {
+    display: inline-block;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--signal-core);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 1050px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+  .telemetry-rail {
+    display: none;
+  }
+  .game-arena {
+    height: clamp(420px, 57vh, 640px);
+  }
+}
+
+@media (max-width: 700px) {
+  .game-header {
+    height: 65px;
+    padding: 0 15px;
+  }
+  .brand-subtitle,
+  .system-status,
+  .arena-coordinates {
+    display: none;
+  }
+  .brand-name {
+    font-size: 12px;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .icon-button {
+    width: 33px;
+    height: 33px;
+  }
+  .game-main {
+    padding: 14px 10px 10px;
+  }
+  .metrics-grid {
+    grid-template-columns: 1.2fr 1fr 0.75fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .metric-card {
+    padding: 10px;
+  }
+  .metric-topline {
+    font-size: 7px;
+    gap: 4px;
+  }
+  .metric-icon svg {
+    width: 12px;
+  }
+  .metric-detail {
+    display: none;
+  }
+  .metric-value {
+    margin-top: 8px;
+    font-size: clamp(16px, 5vw, 23px);
+  }
+  .game-layout {
+    gap: 8px;
+  }
+  .arena-topbar {
+    height: 34px;
+  }
+  .game-arena {
+    height: max(430px, 60vh);
+  }
+  .arena-toolbar {
+    min-height: 62px;
+  }
+  .tool-active,
+  .firewall-tool {
+    padding: 9px;
+    gap: 7px;
+  }
+  .tool-icon {
+    width: 29px;
+    height: 29px;
+  }
+  .tool-active strong,
+  .firewall-tool strong {
+    font-size: 9px;
+  }
+  .tool-active span:not(.active-tag),
+  .firewall-tool span {
+    font-size: 7px;
+  }
+  .active-tag {
+    display: none;
+  }
+  .charge-pips {
+    gap: 2px;
+  }
+  .charge-pips i {
+    width: 3px;
+    height: 14px;
+  }
+  .start-controls {
+    gap: 10px;
+    font-size: 8px;
+  }
+  .start-panel > p {
+    font-size: 11px;
+  }
+  .game-overlay {
+    padding: 18px;
+  }
+  .help-panel {
+    padding: 19px;
+  }
+  .help-panel h2 {
+    font-size: 23px;
+  }
+  .help-steps > div {
+    padding: 8px;
+  }
+  .wave-clear {
+    gap: 8px;
+  }
+  .wave-clear strong {
+    display: none;
+  }
+  .game-footer {
+    font-size: 6px;
+  }
+  .game-footer span:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+  .primary-game-button,
+  .icon-button {
+    transition: none;
   }
 }
