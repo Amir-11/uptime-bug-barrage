@@ -297,7 +297,7 @@ export class GameEngine {
   private spawnBug(kind: BugKind) {
     const spec = BUG_SPECS[kind];
     const edge = Math.floor(Math.random() * 4);
-    const pad = 30;
+    const pad = 70;
     let x = pad;
     let y = pad;
     if (edge === 0) {

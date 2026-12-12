@@ -90,6 +90,17 @@ export function drawArena(
     ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
     ctx.stroke();
   }
+
+  ctx.fillStyle = palette.patch;
+  for (let i = 0; i < 8; i += 1) {
+    const angle = (i / 8) * Math.PI * 2 + time * 0.015;
+    const progress = (time * 0.08 + i * 0.137) % 1;
+    const radius = 92 + progress * Math.min(width, height) * 0.33;
+    ctx.globalAlpha = (1 - progress) * 0.35;
+    ctx.beginPath();
+    ctx.arc(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
   ctx.restore();
 
   for (const barrier of engine.barriers) {
@@ -256,10 +267,20 @@ function drawCore(
   ctx.beginPath();
   ctx.arc(0, 0, CORE_RADIUS + 13, 0, Math.PI * 2);
   ctx.fill();
-  ctx.globalAlpha = 0.7;
-  ctx.lineWidth = 1.5;
+  ctx.globalAlpha = 0.16;
+  ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.arc(0, 0, CORE_RADIUS + 10, time * 0.35, time * 0.35 + Math.PI * 1.35);
+  ctx.arc(0, 0, CORE_RADIUS + 10, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 0.9;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, CORE_RADIUS + 10, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (engine.uptime / 100));
+  ctx.stroke();
+  ctx.globalAlpha = 0.55;
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(0, 0, CORE_RADIUS + 17, time * 0.35, time * 0.35 + Math.PI * 0.35);
   ctx.stroke();
   ctx.shadowBlur = 0;
 

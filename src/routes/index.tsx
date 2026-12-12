@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Protect a glowing production server from waves of 404s, expired SSL certificates, gateway errors, and memory leaks in this neon arcade defense game.",
+          "Learn the controls, study the threat guide, and protect a production server from waves of bugs in a bright, fast-paced arcade defense game.",
       },
       { property: "og:title", content: "Uptime Arcade — Production Defense" },
       {

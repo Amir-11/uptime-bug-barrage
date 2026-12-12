@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Uptime Arcade — Production Defense" },
       {
         name: "description",
-        content: "A neon arcade defense game about keeping production online.",
+        content: "A field guide and arcade defense game about keeping production online.",
       },
       { name: "author", content: "Uptime Arcade" },
-      { name: "theme-color", content: "#10151d" },
+      { name: "theme-color", content: "#f8faf7" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
