@@ -1,6 +1,7 @@
 # Uptime Bug Barrage
 
-Automated endpoint uptime monitoring, anomaly alerts, and issue triage dashboard.
+Automated website uptime monitoring, endpoint health checks, and bug tracking utility.
 
-### Stack
-- **Core:** TypeScript, React, Vite, Tailwind CSS
+## Stack
+- **Core:** TypeScript, React, Tailwind CSS
+- **Focus:** Endpoint health checks, latency tracking & issue logging
